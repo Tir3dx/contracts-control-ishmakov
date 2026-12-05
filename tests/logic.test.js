@@ -1,0 +1,11 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const {validate,overdue,validDate} = require("../logic");
+const item={number:"Д-001",partner:"ООО Тест",owner:"Специалист",due:"2026-12-05",status:"В работе"};
+test("Срок раньше даты проверки — просрочка",()=>assert.equal(overdue(item,"2026-12-06"),true));
+test("День окончания ещё не просрочка",()=>assert.equal(overdue(item,"2026-12-05"),false));
+test("Исполненные и расторгнутые исключаются",()=>{for(const status of ["Исполнен","Расторгнут"])assert.equal(overdue({...item,status},"2026-12-06"),false);});
+test("Пустые поля отклоняются",()=>assert.notEqual(validate({...item,partner:" "},[]),""));
+test("Повтор номера без учёта регистра отклоняется",()=>assert.notEqual(validate({...item,number:"д-001"},[item]),""));
+test("Несуществующая календарная дата отклоняется",()=>{assert.equal(validDate("2026-02-30"),false);assert.equal(validDate("2028-02-29"),true);});
+test("Корректный договор принимается",()=>assert.equal(validate(item,[]),""));
