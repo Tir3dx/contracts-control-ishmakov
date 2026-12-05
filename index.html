@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Контроль договоров</title><link rel="stylesheet" href="styles.css">
+<main><h1>Контроль исполнения договоров</h1><p>Учебный реестр небольшой организации</p>
+<form id="contract-form"><label>Номер<input name="number" required maxlength="40"></label>
+<label>Контрагент<input name="partner" required maxlength="100"></label>
+<label>Ответственный<input name="owner" required maxlength="100"></label>
+<label>Дата окончания<input name="due" type="date" required></label>
+<button>Добавить договор</button></form><p id="message" role="status"></p>
+<div class="filters"><label>Дата проверки<input id="today" type="date"></label>
+<label><input id="only-overdue" type="checkbox"> Только просроченные</label><span id="summary"></span></div>
+<table><thead><tr><th>Номер</th><th>Контрагент</th><th>Ответственный</th><th>Срок</th><th>Статус</th><th>Контроль</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="note">Записи сохраняются в этом браузере. В примере используются условные данные.</p>
+</main><script src="logic.js"></script><script src="app.js"></script></html>
